@@ -18,6 +18,7 @@ catch(Exception $e)
 <link href="css/style.css" rel="stylesheet" type="text/css" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Trang chủ....</title>
+<h3>Ca 2</h3>
 </head>
 
 <body>
