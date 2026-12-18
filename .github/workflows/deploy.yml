@@ -1,0 +1,40 @@
+name: CI/CD InfinityFree
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay code
+        uses: actions/checkout@v4
+
+      - name: Kiem tra cu phap PHP
+        run: php -l src/index.php
+
+      - name: Tao config.php tu Secrets
+        env:
+          PASS: ${{ secrets.HOSTING_PASSWORD }}
+        run: |
+          cat > src/config.php <<EOT
+          <?php
+          define("HOST", "sql211.infinityfree.com");
+          define("DATABASE", "if0_43393053_bookstore");
+          define("USERNAME", "if0_43393053");
+          define("PASSWORD", '$PASS');
+          EOT
+
+      - name: Deploy FTP len InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpupload.net
+          username: if0_43393053
+          password: ${{ secrets.HOSTING_PASSWORD }}
+          local-dir: ./src/
+          server-dir: /htdocs/de03/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            database/**
